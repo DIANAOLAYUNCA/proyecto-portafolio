@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Betzabe Olayunca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#1a1620; --dim:#5d5668; --accent:#7b4fb0; --line:#e4dfea; --soft:#f5f2f8; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); background:#e9e6ee; line-height:1.5; font-size:14px; }
+  .toolbar{ max-width:860px; margin:18px auto 0; display:flex; justify-content:space-between; align-items:center; padding:0 6px; font-family:'JetBrains Mono',monospace; font-size:12px; }
+  .toolbar a, .toolbar button{ font:inherit; color:var(--accent); background:none; border:1px solid var(--accent); padding:8px 14px; border-radius:4px; cursor:pointer; text-decoration:none; }
+  .toolbar button{ background:var(--accent); color:#fff; }
+  .page{ max-width:860px; margin:14px auto 40px; background:#fff; display:grid; grid-template-columns:260px 1fr; box-shadow:0 10px 40px rgba(0,0,0,.12); }
+  aside{ background:#16121b; color:#efeaf5; padding:38px 26px; }
+  main{ padding:38px 36px; }
+  .avatar{ width:84px; height:84px; border-radius:18px; background:#0c0a0b; border:1px solid rgba(183,144,223,.5); color:#b790df; display:grid; place-items:center; font:700 40px 'JetBrains Mono',monospace; margin-bottom:22px; }
+  aside h1{ font-size:1.5rem; line-height:1.2; }
+  aside .role{ font-family:'JetBrains Mono',monospace; font-size:12px; color:#9ef0d9; margin:6px 0 26px; }
+  aside h3{ font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:#b790df; margin:24px 0 10px; }
+  aside p, aside li{ font-size:12.5px; color:#cfc8da; }
+  aside ul{ list-style:none; }
+  aside li{ padding:4px 0; word-break:break-word; }
+  aside a{ color:#cfc8da; text-decoration:none; }
+  .tags{ display:flex; flex-wrap:wrap; gap:6px; }
+  .tags span{ font-family:'JetBrains Mono',monospace; font-size:11px; padding:3px 9px; border:1px solid rgba(239,234,245,.25); border-radius:100px; color:#efeaf5; }
+  main h2{ font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); border-bottom:2px solid var(--line); padding-bottom:6px; margin:0 0 14px; }
+  main section{ margin-bottom:26px; }
+  .summary{ color:var(--dim); font-size:14.5px; }
+  .item{ margin-bottom:16px; }
+  .item h4{ font-size:15px; display:flex; justify-content:space-between; gap:10px; }
+  .item h4 small{ font:400 11.5px 'JetBrains Mono',monospace; color:var(--dim); white-space:nowrap; }
+  .item .stack{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--accent); margin:2px 0 4px; }
+  .item p, .item li{ color:var(--dim); font-size:13.5px; }
+  .item ul{ padding-left:18px; margin-top:4px; }
+  @media(max-width:720px){ .page{ grid-template-columns:1fr; } }
+  @media print{
+    @page{ size:A4; margin:0; }
+    body{ background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .toolbar{ display:none; }
+    .page{ margin:0; box-shadow:none; max-width:none; min-height:297mm; grid-template-columns:70mm 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a href="index.html">← volver al portafolio</a>
+  <button onclick="window.print()">Descargar PDF (Ctrl+P)</button>
+</div>
+
+<div class="page">
+  <aside>
+    <div class="avatar">B</div>
+    <h1>Betzabe Olayunca</h1>
+    <div class="role">Sistemas &amp; Desarrollo de Software</div>
+
+    <h3>Contacto</h3>
+    <ul>
+      <li>Lima, Perú</li>
+      <li><a href="mailto:betzabe.olayunca@gmail.com">betzabe.olayunca@gmail.com</a></li>
+      <li><a href="https://wa.me/51953048988">WhatsApp +51 953 048 988</a></li>
+      <li><a href="https://www.linkedin.com/in/betzabe-olayunca-5b079b270/">linkedin.com/in/betzabe-olayunca</a></li>
+      <li><a href="https://github.com/DIANAOLAYUNCA">github.com/DIANAOLAYUNCA</a></li>
+    </ul>
+
+    <h3>Desarrollo</h3>
+    <div class="tags"><span>Java EE</span><span>JPA</span><span>Servlets/JSP</span><span>React</span><span>TypeScript</span><span>Swift</span><span>SwiftUI</span><span>PHP</span></div>
+
+    <h3>Datos</h3>
+    <div class="tags"><span>SQL Server</span><span>MySQL</span><span>PostgreSQL</span><span>Firebase</span></div>
+
+    <h3>Negocio</h3>
+    <ul>
+      <li>Análisis y estrategia empresarial</li>
+      <li>Aseguramiento de calidad (QA)</li>
+      <li>Documentación y casos de uso</li>
+      <li>Scrum / gestión de proyectos</li>
+    </ul>
+
+    <h3>Idiomas</h3>
+    <ul><li>Español — nativo</li></ul>
+  </aside>
+
+  <main>
+    <section>
+      <h2>Perfil</h2>
+      <p class="summary">Estudiante de sistemas y desarrollo de software que combina visión de negocio con criterio técnico. Construyo aplicaciones con arquitectura por capas, bases de datos bien modeladas y código mantenible, entendiendo primero el problema que el sistema debe resolver.</p>
+    </section>
+
+    <section>
+      <h2>Proyectos destacados</h2>
+      <div class="item">
+        <h4>VitaJuice by Rena — Gestión comercial e inventario <small>Scrum</small></h4>
+        <div class="stack">TypeScript · Node/Express · Prisma · PostgreSQL · Tailwind</div>
+        <ul>
+          <li>Sistema para una marca peruana de shots funcionales: dashboard de ventas y margen, pedidos de WhatsApp, inventario con alertas y recetas.</li>
+          <li>Desarrollado con metodología Scrum en un proyecto tecnológico.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h4>InventarioEJB / InventarioWEB</h4>
+        <div class="stack">Java EE · JPA · Servlets/JSP · AJAX · SQL Server</div>
+        <p>Gestión de inventario con capas Entity, DAO y lógica de negocio, más una capa web con Servlets, JSP y AJAX.</p>
+      </div>
+      <div class="item">
+        <h4>SoundWave</h4>
+        <div class="stack">SwiftUI · SwiftData · Firebase</div>
+        <p>App iOS que organiza canciones por estado de ánimo, con autenticación y persistencia local.</p>
+      </div>
+      <div class="item">
+        <h4>LyD</h4>
+        <div class="stack">React · TypeScript · PHP · MySQL</div>
+        <p>Sitio web para un caso de negocio universitario, con frontend en React/TypeScript y backend en PHP.</p>
+      </div>
+      <div class="item">
+        <h4>Registro de Personas</h4>
+        <div class="stack">Java · JSP · Servlets · POO</div>
+        <p>Registro de estudiantes y docentes de una institución educativa aplicando principios de POO.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Formación</h2>
+      <div class="item">
+        <h4>Sistemas y Desarrollo de Software <small>en curso</small></h4>
+        <p>Lima, Perú. <!-- Completa aquí: institución y años --></p>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
