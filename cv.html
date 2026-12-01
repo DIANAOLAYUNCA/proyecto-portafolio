@@ -17,6 +17,7 @@
   .page{ max-width:860px; margin:14px auto 40px; background:#fff; display:grid; grid-template-columns:260px 1fr; box-shadow:0 10px 40px rgba(0,0,0,.12); }
   aside{ background:#16121b; color:#efeaf5; padding:38px 26px; }
   main{ padding:38px 36px; }
+  .photo{ width:96px; height:96px; border-radius:50%; object-fit:cover; border:2px solid rgba(183,144,223,.6); margin-bottom:20px; display:block; }
   .avatar{ width:84px; height:84px; border-radius:18px; background:#0c0a0b; border:1px solid rgba(183,144,223,.5); color:#b790df; display:grid; place-items:center; font:700 40px 'JetBrains Mono',monospace; margin-bottom:22px; }
   aside h1{ font-size:1.5rem; line-height:1.2; }
   aside .role{ font-family:'JetBrains Mono',monospace; font-size:12px; color:#9ef0d9; margin:6px 0 26px; }
@@ -50,7 +51,7 @@
     main section{ margin-bottom:14px; } main h2{ margin-bottom:9px; }
     .summary{ font-size:12px; } .item{ margin-bottom:10px; }
     .item h4{ font-size:13px; } .item p, .item li{ font-size:11.5px; line-height:1.4; }
-    .item .stack{ font-size:10.5px; } .avatar{ width:64px; height:64px; font-size:30px; margin-bottom:14px; }
+    .item .stack{ font-size:10.5px; } .photo{ width:70px; height:70px; margin-bottom:12px; }
   }
 </style>
 </head>
@@ -62,7 +63,7 @@
 
 <div class="page">
   <aside>
-    <div class="avatar">B</div>
+    <img class="photo" src="assets/foto.jpg" alt="Foto de Betzabe Olayunca">
     <h1>Betzabe Olayunca</h1>
     <div class="role">Desarrolladora de Software Junior</div>
 
@@ -96,13 +97,24 @@
     </ul>
 
     <h3>Idiomas</h3>
-    <ul><li>Español — nativo</li><!-- Agrega aquí tu nivel de inglés, ej.: Inglés — intermedio (B1) --></ul>
+    <ul><li>Español — nativo</li><li>Inglés — básico</li></ul>
   </aside>
 
   <main>
     <section>
       <h2>Perfil profesional</h2>
-      <p class="summary">Desarrolladora de software junior, a punto de egresar de Desarrollo de Software en ISIL (dic. 2026). He construido aplicaciones completas con Java EE, React/TypeScript, PHP y Swift sobre bases de datos SQL, aplicando arquitectura por capas, control de versiones con Git y metodología Scrum. Busco una posición junior donde aportar con código limpio, aprender rápido y entender el problema de negocio detrás de cada funcionalidad.</p>
+      <p class="summary">Desarrolladora de software junior, a punto de egresar de Desarrollo de Software en ISIL (dic. 2026), con prácticas freelance en proyectos reales desde septiembre. He construido aplicaciones completas con Java EE, React/TypeScript, PHP y Swift sobre bases de datos SQL, aplicando arquitectura por capas, control de versiones con Git y metodología Scrum. Busco una posición junior donde aportar con código limpio, aprender rápido y entender el problema de negocio detrás de cada funcionalidad.</p>
+    </section>
+
+    <section>
+      <h2>Experiencia</h2>
+      <div class="item">
+        <h4>Desarrolladora de software (prácticas freelance) — Mentec <small>sep. 2026 – actual</small></h4>
+        <ul>
+          <li>Desarrollo de software en proyectos reales para clientes, aplicando buenas prácticas de código y control de versiones con Git/GitHub.</li>
+          <!-- Agrega aquí 1-2 logros concretos: qué módulo hiciste, con qué tecnología, qué resultado tuvo. -->
+        </ul>
+      </div>
     </section>
 
     <section>
