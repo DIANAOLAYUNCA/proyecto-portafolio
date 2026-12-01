@@ -8,160 +8,135 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{ --navy:#1f2a44; --ink:#22262e; --dim:#555c68; --line:#d5dae2; --soft:#eef1f5; }
+  :root{ --navy:#1f2a44; --ink:#1d2027; --dim:#555c68; --line:#cfd5de; }
   *{ box-sizing:border-box; margin:0; padding:0; }
-  body{ font-family:'Source Sans 3',Calibri,'Segoe UI',Arial,sans-serif; color:var(--ink); background:#e6e8ec; line-height:1.5; font-size:14.5px; }
-  .toolbar{ max-width:860px; margin:18px auto 0; display:flex; justify-content:space-between; align-items:center; padding:0 6px; font-size:13px; }
+  body{ font-family:'Source Sans 3',Calibri,Arial,sans-serif; color:var(--ink); background:#e6e8ec; font-size:14.5px; line-height:1.48; }
+  .toolbar{ max-width:820px; margin:18px auto 0; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; font-size:13px; }
   .toolbar a, .toolbar button{ font:inherit; color:var(--navy); background:none; border:1px solid var(--navy); padding:8px 14px; border-radius:3px; cursor:pointer; text-decoration:none; }
   .toolbar button{ background:var(--navy); color:#fff; }
-  .page{ max-width:860px; margin:14px auto 40px; background:#fff; display:grid; grid-template-columns:270px 1fr; box-shadow:0 8px 30px rgba(0,0,0,.14); }
-  aside{ background:var(--soft); padding:30px 26px; border-right:1px solid var(--line); }
-  main{ padding:34px 38px; }
-  .photo{ display:block; width:100%; height:auto; aspect-ratio:540/614; object-fit:cover; border-radius:3px; border:1px solid var(--line); margin-bottom:20px; }
-  aside h1{ font-size:1.65rem; line-height:1.15; color:var(--navy); font-weight:700; }
-  aside .role{ font-size:14px; color:var(--dim); margin:6px 0 4px; font-weight:600; }
-  aside h3{ font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:var(--navy); border-bottom:1.5px solid var(--navy); padding-bottom:4px; margin:22px 0 9px; font-weight:700; }
-  aside p, aside li{ font-size:13px; color:var(--ink); }
-  aside ul{ list-style:none; }
-  aside li{ padding:2.5px 0; word-break:break-word; }
-  aside a{ color:var(--ink); text-decoration:none; }
-  aside .skills{ font-size:13px; color:var(--ink); line-height:1.55; }
-  aside .skills b{ display:block; font-size:12.5px; color:var(--navy); margin-top:9px; }
-  main h2{ font-size:14px; text-transform:uppercase; letter-spacing:.12em; color:var(--navy); border-bottom:1.5px solid var(--navy); padding-bottom:5px; margin:0 0 12px; font-weight:700; }
-  main section{ margin-bottom:24px; }
-  .summary{ color:var(--ink); font-size:14.5px; }
-  .item{ margin-bottom:15px; }
-  .item h4{ font-size:15px; color:var(--navy); display:flex; justify-content:space-between; gap:12px; font-weight:700; }
-  .item h4 small{ font-size:13px; color:var(--dim); font-weight:600; white-space:nowrap; }
-  .item .stack{ font-size:13px; color:var(--dim); font-style:italic; margin:1px 0 4px; }
-  .item p, .item li{ color:var(--ink); font-size:13.5px; }
-  .item ul{ padding-left:18px; margin-top:3px; }
-  .lnk{ color:var(--navy); font-size:12.5px; white-space:nowrap; }
-  @media(max-width:720px){ .page{ grid-template-columns:1fr; } .photo{ max-width:220px; } }
+  .toolbar label{ display:inline-flex; align-items:center; gap:6px; margin-right:12px; cursor:pointer; color:var(--ink); }
+  .page{ max-width:820px; margin:14px auto 40px; background:#fff; padding:42px 54px; box-shadow:0 8px 30px rgba(0,0,0,.14); }
+  header{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; border-bottom:2.5px solid var(--navy); padding-bottom:16px; }
+  .id{ flex:1; }
+  h1{ font-size:2rem; line-height:1.1; color:var(--navy); font-weight:700; letter-spacing:.005em; }
+  .title{ font-size:1.05rem; font-weight:600; color:var(--dim); margin-top:4px; }
+  .contact{ margin-top:12px; font-size:13.5px; line-height:1.65; }
+  .contact a{ color:var(--ink); text-decoration:none; }
+  .photo{ width:138px; height:157px; object-fit:cover; border-radius:3px; border:1px solid var(--line); flex:none; }
+  body.nofoto .photo{ display:none; }
+  h2{ font-size:13.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--navy); border-bottom:1.5px solid var(--navy); padding-bottom:4px; margin:22px 0 10px; font-weight:700; }
+  .row{ display:flex; justify-content:space-between; gap:14px; }
+  .row b{ color:var(--navy); font-size:15px; } .row span{ color:var(--dim); font-weight:600; white-space:nowrap; font-size:13.5px; }
+  .sub{ font-size:13px; font-style:italic; color:var(--dim); margin:1px 0 3px; }
+  ul{ padding-left:19px; margin-top:2px; } li{ margin:1px 0; font-size:13.8px; }
+  .item{ margin-bottom:12px; }
+  .skills li{ list-style:none; margin-left:-19px; } .skills b{ color:var(--navy); }
+  p{ font-size:14px; }
+  @media(max-width:640px){ .page{ padding:24px 20px; } header{ flex-direction:column-reverse; } .photo{ width:110px; height:125px; } .row{ flex-direction:column; gap:0; } }
   @media print{
-    @page{ size:A4; margin:0; }
-    body{ background:#fff; font-size:11.5px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    @page{ size:A4; margin:12mm 14mm; }
+    body{ background:#fff; font-size:10.9px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     .toolbar{ display:none; }
-    .page{ margin:0; box-shadow:none; max-width:none; height:297mm; overflow:hidden; grid-template-columns:68mm 1fr; }
-    aside{ padding:20px 16px; } main{ padding:22px 24px; }
-    .photo{ margin-bottom:14px; }
-    aside h1{ font-size:19px; } aside .role{ font-size:12px; }
-    aside h3{ margin:13px 0 6px; font-size:10.5px; } aside p, aside li, aside .skills{ font-size:10.8px; } aside li{ padding:1.5px 0; }
-    aside .skills b{ font-size:10.8px; margin-top:6px; }
-    main h2{ font-size:12px; margin-bottom:8px; } main section{ margin-bottom:13px; }
-    .summary{ font-size:11.5px; } .item{ margin-bottom:9px; }
-    .item h4{ font-size:12.5px; } .item h4 small{ font-size:11px; }
-    .item p, .item li{ font-size:11.3px; line-height:1.38; } .item .stack{ font-size:10.8px; } .lnk{ font-size:10.5px; }
+    .page{ box-shadow:none; max-width:none; margin:0; padding:0; }
+    header{ padding-bottom:10px; gap:16px; }
+    h1{ font-size:24px; } .title{ font-size:12.5px; } .contact{ font-size:10.6px; margin-top:7px; line-height:1.55; }
+    .photo{ width:30mm; height:34mm; }
+    h2{ font-size:11.3px; margin:13px 0 6px; }
+    .row b{ font-size:11.8px; } .row span{ font-size:10.6px; } .sub{ font-size:10.2px; }
+    li{ font-size:10.8px; line-height:1.38; } p{ font-size:10.9px; } .item{ margin-bottom:7px; }
   }
 </style>
 </head>
 <body>
 <div class="toolbar">
   <a href="index.html">← volver al portafolio</a>
-  <span><a href="cv-ats.html">versión ATS</a> <button onclick="window.print()">Descargar PDF (Ctrl+P)</button></span>
+  <span>
+    <label><input type="checkbox" id="fotoChk" checked> Incluir foto</label>
+    <button onclick="window.print()">Descargar PDF (Ctrl+P)</button>
+  </span>
 </div>
 
 <div class="page">
-  <aside>
-    <img class="photo" src="assets/foto.jpg" alt="Foto de Betzabe Olayunca">
-    <h1>Betzabe Olayunca</h1>
-    <div class="role">Desarrolladora de Software Junior</div>
-
-    <h3>Contacto</h3>
-    <ul>
-      <li>Lima, Perú</li>
-      <li><a href="mailto:betzabe.olayunca@gmail.com">betzabe.olayunca@gmail.com</a></li>
-      <li><a href="https://wa.me/51953048988">+51 953 048 988</a></li>
-      <li><a href="https://www.linkedin.com/in/betzabe-olayunca-5b079b270/">linkedin.com/in/betzabe-olayunca</a></li>
-      <li><a href="https://github.com/DIANAOLAYUNCA">github.com/DIANAOLAYUNCA</a></li>
-    </ul>
-
-    <h3>Habilidades técnicas</h3>
-    <div class="skills">
-      <b>Backend</b>Java EE, JPA, Servlets/JSP, Node.js, Express, PHP, Prisma
-      <b>Frontend y móvil</b>React, TypeScript, JavaScript, HTML/CSS, Tailwind, Swift, SwiftUI
-      <b>Bases de datos</b>SQL Server, MySQL, PostgreSQL, Firebase
-      <b>Herramientas</b>Git, GitHub, VS Code, Scrum, casos de uso, QA
+  <header>
+    <div class="id">
+      <h1>Betzabe Olayunca</h1>
+      <div class="title">Desarrolladora de Software Junior</div>
+      <div class="contact">
+        Lima, Perú · <a href="mailto:betzabe.olayunca@gmail.com">betzabe.olayunca@gmail.com</a> · <a href="https://wa.me/51953048988">+51 953 048 988</a><br>
+        <a href="https://www.linkedin.com/in/betzabe-olayunca-5b079b270/">linkedin.com/in/betzabe-olayunca-5b079b270</a> · <a href="https://github.com/DIANAOLAYUNCA">github.com/DIANAOLAYUNCA</a>
+      </div>
     </div>
+    <img class="photo" src="assets/foto.jpg" alt="Foto de Betzabe Olayunca">
+  </header>
 
-    <h3>Habilidades blandas</h3>
+  <h2>Resumen profesional</h2>
+  <p>Desarrolladora de software junior, egresando de Desarrollo de Software en ISIL (diciembre 2026), con prácticas freelance en proyectos reales desde septiembre de 2026. Experiencia en desarrollo de aplicaciones web y móviles con Java EE, React, TypeScript, PHP, Node.js y Swift sobre bases de datos SQL, aplicando arquitectura por capas, control de versiones con Git y metodología Scrum. Busco una posición junior de desarrollo de software donde aportar con código limpio y aprender rápido.</p>
+
+  <h2>Habilidades técnicas</h2>
+  <ul class="skills">
+    <li><b>Lenguajes:</b> Java, JavaScript, TypeScript, PHP, Swift, SQL, HTML, CSS</li>
+    <li><b>Backend:</b> Java EE, EJB, JPA, Servlets, JSP, Node.js, Express, Prisma, API REST</li>
+    <li><b>Frontend y móvil:</b> React, Tailwind CSS, SwiftUI, SwiftData</li>
+    <li><b>Bases de datos:</b> SQL Server, MySQL, PostgreSQL, Firebase</li>
+    <li><b>Herramientas y metodologías:</b> Git, GitHub, VS Code, Scrum, metodologías ágiles, casos de uso, QA, programación orientada a objetos (POO)</li>
+  </ul>
+
+  <h2>Experiencia</h2>
+  <div class="item">
+    <div class="row"><b>Desarrolladora de software (prácticas freelance) — Mentec</b><span>Septiembre 2026 – Presente</span></div>
     <ul>
-      <li>Trabajo en equipo (Scrum)</li>
-      <li>Comunicación con enfoque de negocio</li>
-      <li>Aprendizaje rápido y autonomía</li>
-      <li>Orden y documentación</li>
+      <li>Desarrollo de software en proyectos reales para clientes, aplicando buenas prácticas de código y control de versiones con Git y GitHub.</li>
+      <!-- Agrega aquí 1-2 logros concretos: qué módulo hiciste, con qué tecnología, qué resultado tuvo. -->
     </ul>
+  </div>
 
-    <h3>Idiomas</h3>
-    <ul><li>Español — nativo</li><li>Inglés — básico</li></ul>
-  </aside>
+  <h2>Proyectos</h2>
+  <div class="item">
+    <div class="row"><b>VitaJuice by Rena — Sistema de gestión comercial e inventario</b><span>2026</span></div>
+    <div class="sub">TypeScript, Node.js, Express, Prisma, PostgreSQL, Tailwind CSS · github.com/FrancoZS19/vitajuice-app</div>
+    <ul>
+      <li>Sistema web para una marca peruana de shots funcionales: dashboard de ventas y margen, registro de pedidos, control de inventario con alertas y recetas.</li>
+      <li>API REST con modelo relacional de 8 entidades y frontend con búsqueda y filtros en tiempo real.</li>
+      <li>Desarrollo en equipo con metodología Scrum.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row"><b>InventarioEJB / InventarioWEB</b><span>Java EE</span></div>
+    <div class="sub">Java EE, EJB, JPA, Servlets, JSP, AJAX, SQL Server</div>
+    <ul>
+      <li>Aplicación de inventario con arquitectura por capas (Entity, DAO, lógica de negocio) y capa web con Servlets, JSP y AJAX.</li>
+      <li>Persistencia con JPA sobre SQL Server.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row"><b>LyD — Sitio web para caso de negocio</b><span>Web</span></div>
+    <div class="sub">React, TypeScript, PHP, MySQL · github.com/DIANAOLAYUNCA/lyd-proyecto</div>
+    <ul><li>Frontend en React y TypeScript conectado a un backend PHP con base de datos MySQL.</li></ul>
+  </div>
+  <div class="item">
+    <div class="row"><b>SoundWave — Aplicación iOS</b><span>Móvil</span></div>
+    <div class="sub">Swift, SwiftUI, SwiftData, Firebase · github.com/ArianaEyes/SoundWave</div>
+    <ul><li>App que organiza canciones por estado de ánimo, con autenticación de usuarios y persistencia local.</li></ul>
+  </div>
+  <div class="item">
+    <div class="row"><b>Registro de Personas</b><span>POO</span></div>
+    <div class="sub">Java, JSP, Servlets</div>
+    <ul><li>Registro de estudiantes y docentes de una institución educativa aplicando programación orientada a objetos.</li></ul>
+  </div>
 
-  <main>
-    <section>
-      <h2>Perfil profesional</h2>
-      <p class="summary">Desarrolladora de software junior, a punto de egresar de Desarrollo de Software en ISIL (dic. 2026), con prácticas freelance en proyectos reales desde septiembre. He construido aplicaciones completas con Java EE, React/TypeScript, PHP y Swift sobre bases de datos SQL, aplicando arquitectura por capas, control de versiones con Git y metodología Scrum. Busco una posición junior donde aportar con código limpio, aprender rápido y entender el problema de negocio detrás de cada funcionalidad.</p>
-    </section>
+  <h2>Educación</h2>
+  <div class="item">
+    <div class="row"><b>ISIL — Desarrollo de Software</b><span>2023 – Diciembre 2026</span></div>
+    <p>Lima, Perú. Carrera técnica con enfoque en desarrollo de aplicaciones, bases de datos, metodologías ágiles y calidad de software.</p>
+  </div>
 
-    <section>
-      <h2>Experiencia</h2>
-      <div class="item">
-        <h4>Desarrolladora de software (prácticas freelance) — Mentec <small>sep. 2026 – actual</small></h4>
-        <ul>
-          <li>Desarrollo de software en proyectos reales para clientes, aplicando buenas prácticas de código y control de versiones con Git/GitHub.</li>
-          <!-- Agrega aquí 1-2 logros concretos: qué módulo hiciste, con qué tecnología, qué resultado tuvo. -->
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Proyectos</h2>
-      <div class="item">
-        <h4>VitaJuice by Rena — Sistema de gestión comercial e inventario <small>2026</small></h4>
-        <div class="stack">TypeScript · Node.js/Express · Prisma · PostgreSQL · Tailwind CSS</div>
-        <ul>
-          <li>Sistema web para una marca peruana de shots funcionales: dashboard de ventas y margen, registro de pedidos, control de inventario con alertas y recetas.</li>
-          <li>API REST con modelo relacional de 8 entidades y frontend estático con búsqueda y filtros en tiempo real.</li>
-          <li>Desarrollo en equipo con metodología Scrum. <span class="lnk">github.com/FrancoZS19/vitajuice-app</span></li>
-        </ul>
-      </div>
-      <div class="item">
-        <h4>InventarioEJB / InventarioWEB <small>Java EE</small></h4>
-        <div class="stack">Java EE · EJB · JPA · Servlets/JSP · AJAX · SQL Server</div>
-        <ul>
-          <li>Aplicación de inventario con arquitectura por capas (Entity, DAO, lógica de negocio) y capa web con Servlets, JSP y AJAX.</li>
-          <li>Persistencia con JPA sobre SQL Server.</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h4>LyD — Sitio web para caso de negocio <small>Web</small></h4>
-        <div class="stack">React · TypeScript · PHP · MySQL</div>
-        <ul>
-          <li>Frontend en React/TypeScript conectado a un backend PHP con base de datos MySQL. <span class="lnk">github.com/DIANAOLAYUNCA/lyd-proyecto</span></li>
-        </ul>
-      </div>
-      <div class="item">
-        <h4>SoundWave — App iOS <small>Móvil</small></h4>
-        <div class="stack">Swift · SwiftUI · SwiftData · Firebase</div>
-        <ul>
-          <li>App que organiza canciones por estado de ánimo, con autenticación de usuarios y persistencia local. <span class="lnk">github.com/ArianaEyes/SoundWave</span></li>
-        </ul>
-      </div>
-      <div class="item">
-        <h4>Registro de Personas <small>POO</small></h4>
-        <div class="stack">Java · JSP · Servlets</div>
-        <ul><li>Registro de estudiantes y docentes de una institución educativa aplicando principios de programación orientada a objetos.</li></ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Formación</h2>
-      <div class="item">
-        <h4>Desarrollo de Software — ISIL <small>2023 – dic. 2026</small></h4>
-        <p>Lima, Perú. Carrera técnica con enfoque en desarrollo de aplicaciones, bases de datos, metodologías ágiles y calidad de software.</p>
-      </div>
-    </section>
-    <!-- Cuando tengas cursos o certificados, agrega aquí una sección <section><h2>Certificaciones</h2>...</section> -->
-  </main>
+  <h2>Idiomas</h2>
+  <p>Español: nativo · Inglés: básico</p>
+  <!-- Cuando tengas cursos o certificados, agrega aquí una sección <h2>Certificaciones</h2> -->
 </div>
+<script>
+  const chk=document.getElementById('fotoChk');
+  chk.addEventListener('change',()=>document.body.classList.toggle('nofoto',!chk.checked));
+</script>
 </body>
 </html>
